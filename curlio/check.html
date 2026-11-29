@@ -12,18 +12,20 @@
 <h2>1. Watch the network</h2>
 <p>Open any JSON URL, press F12, open the <b>Network</b> tab and reload. Use the page: collapse, expand, copy, switch Tree/Raw. You will see only the page's own request. Curlio adds none.</p>
 <h2>2. Read the code</h2>
-<p>Go to <code>chrome://extensions</code>, turn on <b>Developer mode</b>, and note Curlio's ID. The files are in your Chrome profile folder under <code>Extensions/&lt;ID&gt;/</code> (on macOS: <code>~/Library/Application Support/Google/Chrome/Default/Extensions/</code>; on Windows: <code>%LOCALAPPDATA%\Google\Chrome\User Data\Default\Extensions\</code>). Open the <code>src</code> folder: the code is plain JavaScript.</p>
-<p>Search it for network calls. On macOS or Linux, from that folder:</p>
+<p>Go to <code>chrome://extensions</code>, turn on <b>Developer mode</b> (top right), and copy Curlio's ID. Then open <code>chrome://version</code> and look at <b>Profile Path</b>. Curlio's files are in that folder under <code>Extensions/&lt;ID&gt;/&lt;version&gt;_0/</code> (for example <code>Extensions/abcdef…/1.0.0_0/</code>). Open its <code>src</code> folder: the code is plain, unminified JavaScript.</p>
+<p>Search all of it for network calls. On macOS or Linux, inside the <code>&lt;version&gt;_0</code> folder:</p>
 <p><code>grep -rnE "fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource|importScripts" .</code></p>
-<p>It returns nothing.</p>
+<p>On Windows (PowerShell), inside the same folder:</p>
+<p><code>Get-ChildItem -Recurse -Include *.js,*.html | Select-String -Pattern "fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource|importScripts"</code></p>
+<p>Both return nothing.</p>
 <h2>3. Check the permissions</h2>
-<p>Open <code>manifest.json</code>. The only permission is <code>storage</code> (it saves two settings: on/off and theme). Chrome shows “read and change all your data on all websites” because the extension has to look at every page to find JSON pages. On other pages it stops right away.</p>
+<p>Open <code>manifest.json</code>. The only permission is <code>storage</code> (it saves two settings: on/off and theme). You will also see <code>update_url</code> and <code>key</code>: the Chrome Web Store adds these to every extension it distributes, so Chrome can install updates. Curlio's own code never uses them. Chrome shows “read and change all your data on all websites” because the extension has to look at every page to find JSON pages. On other pages it stops right away.</p>
 <p><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
 <hr>
 <h1>自分で確認する方法(日本語)</h1>
-<p>① JSON の URL を開き、F12 →「ネットワーク」タブ → 再読み込み。操作しても、ページ自身の通信以外は増えません。② <code>chrome://extensions</code> でデベロッパーモードをオンにして ID を確認し、Chrome のプロフィールフォルダ内 <code>Extensions/&lt;ID&gt;/</code> の <code>src</code> を開くと、圧縮されていない JavaScript が読めます。上の grep コマンドで通信の処理がないことを確認できます。③ <code>manifest.json</code> の権限は <code>storage</code> だけです。</p>
+<p>① JSON の URL を開き、F12 →「ネットワーク」タブ → 再読み込み。操作しても、ページ自身の通信以外は増えません。② <code>chrome://extensions</code> でデベロッパーモードをオンにして ID をコピーし、<code>chrome://version</code> の「プロフィール パス」のフォルダ内 <code>Extensions/&lt;ID&gt;/&lt;バージョン&gt;_0/</code>(例:<code>1.0.0_0</code>)を開くと、<code>src</code> に圧縮されていない JavaScript があります。上の grep(Windows は PowerShell のコマンド)で通信の処理がないことを確認できます。③ <code>manifest.json</code> の権限は <code>storage</code> だけです(<code>update_url</code> と <code>key</code> はウェブストアが自動で付けるもので、Curlio のコードは使いません)。</p>
 <hr>
 <h1>如何自己核对(中文)</h1>
-<p>① 打开一个 JSON 网址,按 F12 →「网络」→ 刷新,随便操作,除了页面本身的请求不会多出任何请求。② 在 <code>chrome://extensions</code> 打开开发者模式记下 ID,到 Chrome 个人资料文件夹的 <code>Extensions/&lt;ID&gt;/src</code> 里,代码是未压缩的 JavaScript,用上面的 grep 命令可确认没有联网调用。③ <code>manifest.json</code> 里权限只有 <code>storage</code>。</p>
+<p>① 打开一个 JSON 网址,按 F12 →「网络」→ 刷新,随便操作,除了页面本身的请求不会多出任何请求。② 在 <code>chrome://extensions</code> 打开开发者模式并复制 ID,再打开 <code>chrome://version</code> 看「个人资料路径」,进入其中 <code>Extensions/&lt;ID&gt;/&lt;版本号&gt;_0/</code>(如 <code>1.0.0_0</code>),<code>src</code> 里是未压缩的 JavaScript;用上面的 grep(Windows 用 PowerShell 那条)可确认没有联网调用。③ <code>manifest.json</code> 里权限只有 <code>storage</code>(<code>update_url</code> 和 <code>key</code> 是应用店自动加的,Curlio 的代码不用它们)。</p>
 </body>
 </html>
