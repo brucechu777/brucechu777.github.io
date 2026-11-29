@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curlio – How to check it makes no network requests</title>
+<style>body{font:16px/1.7 -apple-system,system-ui,"Noto Sans",sans-serif;max-width:680px;margin:0 auto;padding:20px 16px;color:#222}h1{font-size:1.5em}h2{font-size:1.1em;margin-top:1.6em}hr{margin:2.5em 0;border:0;border-top:1px solid #ddd}code{font-size:.92em;background:#f3f4f3;padding:1px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Curlio: how to check it yourself</h1>
+<p>Curlio (a JSON viewer for Chrome) says it makes no network requests and collects nothing. You don't have to take our word for it. The code is shipped unminified, so you can read it.</p>
+<h2>1. Watch the network</h2>
+<p>Open any JSON URL, press F12, open the <b>Network</b> tab and reload. Use the page: collapse, expand, copy, switch Tree/Raw. You will see only the page's own request. Curlio adds none.</p>
+<h2>2. Read the code</h2>
+<p>Go to <code>chrome://extensions</code>, turn on <b>Developer mode</b>, and note Curlio's ID. The files are in your Chrome profile folder under <code>Extensions/&lt;ID&gt;/</code> (on macOS: <code>~/Library/Application Support/Google/Chrome/Default/Extensions/</code>; on Windows: <code>%LOCALAPPDATA%\Google\Chrome\User Data\Default\Extensions\</code>). Open the <code>src</code> folder: the code is plain JavaScript.</p>
+<p>Search it for network calls. On macOS or Linux, from that folder:</p>
+<p><code>grep -rnE "fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource|importScripts" .</code></p>
+<p>It returns nothing.</p>
+<h2>3. Check the permissions</h2>
+<p>Open <code>manifest.json</code>. The only permission is <code>storage</code> (it saves two settings: on/off and theme). Chrome shows “read and change all your data on all websites” because the extension has to look at every page to find JSON pages. On other pages it stops right away.</p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
+<hr>
+<h1>自分で確認する方法(日本語)</h1>
+<p>① JSON の URL を開き、F12 →「ネットワーク」タブ → 再読み込み。操作しても、ページ自身の通信以外は増えません。② <code>chrome://extensions</code> でデベロッパーモードをオンにして ID を確認し、Chrome のプロフィールフォルダ内 <code>Extensions/&lt;ID&gt;/</code> の <code>src</code> を開くと、圧縮されていない JavaScript が読めます。上の grep コマンドで通信の処理がないことを確認できます。③ <code>manifest.json</code> の権限は <code>storage</code> だけです。</p>
+<hr>
+<h1>如何自己核对(中文)</h1>
+<p>① 打开一个 JSON 网址,按 F12 →「网络」→ 刷新,随便操作,除了页面本身的请求不会多出任何请求。② 在 <code>chrome://extensions</code> 打开开发者模式记下 ID,到 Chrome 个人资料文件夹的 <code>Extensions/&lt;ID&gt;/src</code> 里,代码是未压缩的 JavaScript,用上面的 grep 命令可确认没有联网调用。③ <code>manifest.json</code> 里权限只有 <code>storage</code>。</p>
+</body>
+</html>
